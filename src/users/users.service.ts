@@ -1,32 +1,32 @@
-import { Injectable } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  Injectable,
+} from '@nestjs/common';
+import { User } from './entities/user.entity';
+import { Repository } from 'typeorm';
+import { InjectRepository } from '@nestjs/typeorm';
+import { CreateUserDto } from './dtos/create-user.dto';
 
 @Injectable()
 export class UsersService {
-  findAll() {
-    return [
-      {
-        firstName: 'John',
-        email: 'john@gmail.com',
-      },
-      {
-        firstName: 'Mark',
-        email: 'mark@gmail.com',
-      },
-      {
-        firstName: 'Luke',
-        email: 'luke@gmail.com',
-      },
-      {
-        firstName: 'Matthew',
-        email: 'matthew@gmail.com',
-      },
-    ];
-  }
-  findById(id: number) {
+  constructor(
+    @InjectRepository(User)
+    private UserRepository: Repository<User>,
+  ) {}
+
+  async createUser(createUserDto: CreateUserDto) {
+    const existUser = await this.UserRepository.findOne({
+      where: { email: createUserDto.email },
+    });
+    if (existUser) {
+      throw new BadRequestException('User Already Exists');
+    }
+    let newUser = this.UserRepository.create(createUserDto);
+    newUser = await this.UserRepository.save(newUser);
     return {
-      id: 1,
-      firstName: 'John',
-      email: 'john@gmail.com',
+      user: newUser,
+      text: 'User Has Created Successfully',
     };
   }
 }
