@@ -18,7 +18,7 @@ export class CreateUserDto {
   @IsOptional()
   @MinLength(3)
   @MaxLength(96)
-  lastname?: string;
+  lastName?: string;
 
   @IsNotEmpty()
   @IsEmail()
