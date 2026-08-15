@@ -22,4 +22,11 @@ export class UsersService {
       },
     ];
   }
+  findById(id: number) {
+    return {
+      id: 1,
+      firstName: 'John',
+      email: 'john@gmail.com',
+    };
+  }
 }
