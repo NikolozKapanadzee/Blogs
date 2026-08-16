@@ -5,6 +5,8 @@ import { UsersModule } from './users/users.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule } from '@nestjs/config';
 import { User } from './users/entities/user.entity';
+import { PostsModule } from './posts/posts.module';
+import { TagsModule } from './tags/tags.module';
 
 @Module({
   imports: [
@@ -26,6 +28,8 @@ import { User } from './users/entities/user.entity';
         database: process.env.DB_NAME,
       }),
     }),
+    PostsModule,
+    TagsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
